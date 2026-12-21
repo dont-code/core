@@ -4,6 +4,7 @@ import net.dontcode.core.project.DontCodeProjectCreationType;
 import net.dontcode.core.project.DontCodeProjectEntity;
 import net.dontcode.core.project.DontCodeProjectModel;
 import net.dontcode.core.project.DontCodeProjectWorkflow;
+import net.dontcode.core.repository.DontCodeRepositoryModel;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
@@ -47,6 +48,24 @@ public class JsonMappingTest {
 
 
 
+    }
+
+    @Test
+    public void testJsonRepositorySupport () throws IOException, URISyntaxException {
+        URL url = Thread.currentThread().getContextClassLoader().getResource("repositories/default.json");
+        String jsonRepository = Files.readString(Path.of(url.toURI()));
+
+        DontCodeRepositoryModel read = Utils.fromJsonToObject(jsonRepository, DontCodeRepositoryModel.class);
+
+        Assertions.assertNotNull(read);
+        Assertions.assertEquals("Default Repository", read.name());
+        Assertions.assertEquals("https://dont-code.net/schemas/v1/repository-schema.json", read.schema());
+        Assertions.assertEquals("../../api/project", read.projectApiUrl());
+        Assertions.assertEquals(2, read.plugins().size());
+        Assertions.assertEquals("Web", read.plugins().get(0).id());
+        Assertions.assertEquals("Web plugin", read.plugins().get(0).displayName());
+        Assertions.assertEquals("../web-plugin/remoteEntry.json", read.plugins().get(0).info().remoteEntry());
+        Assertions.assertEquals("fr", read.plugins().get(1).config().get("language"));
     }
 
 }

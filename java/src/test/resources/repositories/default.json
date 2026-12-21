@@ -1,0 +1,27 @@
+{
+  "$schema": "https://dont-code.net/schemas/v1/repository-schema.json",
+  "name": "Default Repository",
+  "description": "Default repository used by the core model tests",
+  "projectApiUrl": "../../api/project",
+  "storeApiUrl": "../../api/data",
+  "documentApiUrl": "../../api/documents",
+  "plugins": [
+    {
+      "id": "Web",
+      "display-name": "Web plugin",
+      "version": "1.0.0",
+      "info": {
+        "remote-entry": "../web-plugin/remoteEntry.json"
+      },
+      "config": {}
+    },
+    {
+      "id": "Agenda",
+      "display-name": "Agenda plugin",
+      "info": {
+        "remote-entry": "../agenda-plugin/remoteEntry.json"
+      },
+      "config": {"language": "fr"}
+    }
+  ]
+}

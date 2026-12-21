@@ -6,7 +6,7 @@
 
     <groupId>net.dontcode</groupId>
     <artifactId>core</artifactId>
-    <version>0.4.5</version>
+    <version>0.4.6-SNAPSHOT</version>
     <name>Dont-code Core</name>
     <description>Dont-code is a no-code or low-code application platform</description>
     <url>https://dont-code.net</url>
@@ -50,6 +50,16 @@
             <groupId>com.fasterxml.jackson.core</groupId>
             <artifactId>jackson-databind</artifactId>
             <version>2.22.1</version>
+        </dependency>
+        <dependency>
+            <groupId>jakarta.json</groupId>
+            <artifactId>jakarta.json-api</artifactId>
+            <version>2.1.3</version>
+        </dependency>
+        <dependency>
+            <groupId>jakarta.json.bind</groupId>
+            <artifactId>jakarta.json.bind-api</artifactId>
+            <version>3.0.2</version>
         </dependency>
     </dependencies>
     <build>
