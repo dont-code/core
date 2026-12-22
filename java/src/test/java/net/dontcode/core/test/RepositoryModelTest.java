@@ -11,7 +11,7 @@ public class RepositoryModelTest {
 
     private DontCodeRepositoryModel repository() {
         return new DontCodeRepositoryModel(null, null, "default", "Default Repository", null,
-                null, "/api/project", null,
+                null, "/api/project", null, null, "apps/host/?repository=default&", null,
                 List.of(new DontCodePluginModel("Web", "Web plugin", "1.0.0", null, null)));
     }
 

@@ -24,6 +24,9 @@ public record DontCodeRepositoryModel(
         @JsonbProperty("storeApiUrl") String storeApiUrl,
         @JsonbProperty("projectApiUrl") String projectApiUrl,
         @JsonbProperty("documentApiUrl") String documentApiUrl,
+        @JsonbProperty("generateApiUrl") String generateApiUrl,
+        @JsonbProperty("applicationHostUrl") String applicationHostUrl,
+        @JsonbProperty("webSocketUrl") String webSocketUrl,
         @JsonbProperty("plugins") List<DontCodePluginModel> plugins
 ) {
     public static final String COLLECTION_NAME = "repositories";
@@ -41,6 +44,9 @@ public record DontCodeRepositoryModel(
             @JsonbProperty("storeApiUrl") String storeApiUrl,
             @JsonbProperty("projectApiUrl") String projectApiUrl,
             @JsonbProperty("documentApiUrl") String documentApiUrl,
+            @JsonbProperty("generateApiUrl") String generateApiUrl,
+            @JsonbProperty("applicationHostUrl") String applicationHostUrl,
+            @JsonbProperty("webSocketUrl") String webSocketUrl,
             @JsonbProperty("plugins") List<DontCodePluginModel> plugins
     ) {
         this.schema = schema;
@@ -51,17 +57,22 @@ public record DontCodeRepositoryModel(
         this.storeApiUrl = storeApiUrl;
         this.projectApiUrl = projectApiUrl;
         this.documentApiUrl = documentApiUrl;
+        this.generateApiUrl = generateApiUrl;
+        this.applicationHostUrl = applicationHostUrl;
+        this.webSocketUrl = webSocketUrl;
         this.plugins = plugins == null ? List.of() : List.copyOf(plugins);
     }
 
     public DontCodeRepositoryModel forRepository(String repositoryName) {
         return new DontCodeRepositoryModel(schema, id, repositoryName, name, description,
-                storeApiUrl, projectApiUrl, documentApiUrl, plugins);
+                storeApiUrl, projectApiUrl, documentApiUrl, generateApiUrl, applicationHostUrl,
+                webSocketUrl, plugins);
     }
 
     public DontCodeRepositoryModel withPlugins(List<DontCodePluginModel> newPlugins) {
         return new DontCodeRepositoryModel(schema, id, repositoryName, name, description,
-                storeApiUrl, projectApiUrl, documentApiUrl, newPlugins);
+                storeApiUrl, projectApiUrl, documentApiUrl, generateApiUrl, applicationHostUrl,
+                webSocketUrl, newPlugins);
     }
 
     public DontCodeRepositoryModel addPlugin(DontCodePluginModel plugin) {

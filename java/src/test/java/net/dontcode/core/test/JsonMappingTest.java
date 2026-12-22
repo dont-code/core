@@ -68,4 +68,26 @@ public class JsonMappingTest {
         Assertions.assertEquals("fr", read.plugins().get(1).config().get("language"));
     }
 
+    @Test
+    public void testJsonRepositoryPreservesDashboardUrls () throws IOException {
+        String json = """
+                {
+                  "name": "Default Repository",
+                  "projectApiUrl": "api/project",
+                  "generateApiUrl": "api/generate",
+                  "applicationHostUrl": "apps/host/?repository=default&",
+                  "webSocketUrl": "ws://localhost/generate",
+                  "plugins": []
+                }
+                """;
+
+        DontCodeRepositoryModel read = Utils.fromJsonToObject(json, DontCodeRepositoryModel.class);
+
+        Assertions.assertEquals("api/generate", read.generateApiUrl());
+        Assertions.assertEquals("apps/host/?repository=default&", read.applicationHostUrl());
+        Assertions.assertEquals("ws://localhost/generate", read.webSocketUrl());
+        Assertions.assertEquals("apps/host/?repository=default&", read.forRepository("default").applicationHostUrl());
+        Assertions.assertEquals("api/generate", read.withPlugins(read.plugins()).generateApiUrl());
+    }
+
 }
