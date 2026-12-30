@@ -1,0 +1,75 @@
+{
+  "name": "TestReport",
+  "template": false,
+  "description": "Simple test of reports",
+  "content": {
+    "creation": {
+      "type": "Application",
+      "name": "TestReports",
+      "entities": [
+        {
+          "name": "TestVersement",
+          "fields": [
+            { "name": "Montant", "type": "money-amount" },
+            { "name": "Qui", "type": "string" },
+            { "name": "Quand", "type": "date" },
+            { "name": "Reçu fiscal?", "type": "boolean" }
+          ]
+        }
+      ],
+      "sharing": { "with": "Dont-code users" },
+      "reports": {
+        "per-year": {
+          "id": "per-year",
+          "source": { "entity": "TestVersement", "type": "TestVersement" },
+          "title": "Dons par année",
+          "filters": [
+            { "field": "Reçu fiscal?", "operator": "=", "value": true }
+          ],
+          "sortBy": [
+            { "field": "Quand", "fieldPart": "Year", "direction": "Ascending" }
+          ],
+          "groupBy": {
+            "field": "Quand",
+            "fieldPart": "Year",
+            "headerRows": true,
+            "aggregates": [
+              { "field": "Montant", "operation": "Sum" },
+              { "field": "Montant", "operation": "Count" }
+            ]
+          },
+          "display": {
+            "kind": "table",
+            "columns": [
+              { "field": "Montant" },
+              { "field": "Qui" },
+              { "field": "Quand" }
+            ]
+          }
+        }
+      },
+      "workflows": {
+        "Per Year Report": {
+          "entity": "TestVersement",
+          "workflow": "report",
+          "report": "per-year"
+        },
+        "Versements": {
+          "entity": "TestVersement",
+          "workflow": "list-detail",
+          "data": {
+            "sort": {
+              "Quand": "descending",
+              "Montant": { "direction": "ascending", "type": "field" }
+            }
+          },
+          "display": { "fields": { "Qui": "current-and-after" } },
+          "selection": {
+            "field": { "key": "Quand", "type": "closest-after" },
+            "metadata": { "Qui": "current-user" }
+          }
+        }
+      }
+    }
+  }
+}

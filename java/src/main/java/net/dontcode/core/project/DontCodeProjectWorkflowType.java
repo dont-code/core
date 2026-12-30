@@ -1,12 +1,14 @@
 package net.dontcode.core.project;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
 public enum DontCodeProjectWorkflowType {
-    ListDetail ("list-detail"),
-    Carousel ("carousel");
+    ListDetail("list-detail"),
+    Carousel("carousel"),
+    Report("report");
 
-    private String value;
+    private final String value;
 
     DontCodeProjectWorkflowType(String value) {
         this.value = value;
@@ -17,4 +19,12 @@ public enum DontCodeProjectWorkflowType {
         return value;
     }
 
+    @JsonCreator
+    public static DontCodeProjectWorkflowType fromValue(String value) {
+        if (value == null) return null;
+        for (DontCodeProjectWorkflowType type : values()) {
+            if (type.value.equalsIgnoreCase(value)) return type;
+        }
+        throw new IllegalArgumentException("Unknown workflow type: " + value);
+    }
 }
